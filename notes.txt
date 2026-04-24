@@ -1,0 +1,2 @@
+COMANDO ACCESSO AL CLUSTER:
+	  ssh g.torbidoni1@spmcluster.unipi.it 

@@ -1,0 +1,87 @@
+
+# Module 1 Giacomo Torbidoni
+
+## First Module - Parallel And Distributed System
+
+
+This project implements and compares different strategies for computing
+a partition mapping over an array of keys:
+
+part_id[i] = f(keys[i]) ∈ [0, P-1]
+
+The following implementations are provided:
+
+- CPU scalar version
+- CPU auto-vectorized (SIMD via compiler)
+- CPU manual SIMD (AVX2 intrinsics)
+- CUDA GPU implementation
+
+The goal is to evaluate performance and understand the impact of
+vectorization and memory bandwidth.
+
+---
+
+
+## Compilation
+
+### Compile all implementations
+
+```bash
+make all
+```
+
+
+This generates the following executables:
+- scalar
+- auto_simd
+- simd_manual
+- cuda32
+
+#### Compile validation program
+```bash
+ make validate
+```
+
+ This generate:
+  - validate 
+
+## Running Experiments
+
+### Run all implementations
+```bash
+make run
+```
+
+This executes:
+- scalar version
+- auto-vectorized version
+- manual AVX2 version
+- CUDA version
+
+Each program prints:
+- execution time
+- throughput
+- skew
+- standard deviation
+
+
+## Correctness Check
+#### To verify that all implementations produce identical results:
+
+```bash
+make run_validate
+```
+
+#### Expected Output:
+
+```bash
+OK: all implementations match
+```
+
+#### Run validation with custom parameters:
+```bash
+make run_validate_args N=64 P=64
+```
+Where:
+	- N = number of elements
+	- P = number of partitions (power of two)
